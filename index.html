@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SECH — Creative Director & Visual Artist</title>
+  <meta name="description" content="Sech — Creative Director. Photography, Videography & AI Visuals. Fashion & Commercial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Helvetica+Neue:wght@100;300&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #080808;
+      --off-black: #0f0f0f;
+      --dark: #141414;
+      --mid: #1e1e1e;
+      --warm-grey: #2a2a2a;
+      --text-dim: #555;
+      --text-mid: #888;
+      --text-light: #bbb;
+      --text-white: #f0ede8;
+      --accent: #c8a96e;
+      --accent-dim: #8a6e3e;
+      --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text-white);
+      font-family: 'Syne', sans-serif;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* GRAIN OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: var(--grain);
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: normal;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(200, 169, 110, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    }
+
+    .cursor.hover { width: 14px; height: 14px; background: var(--text-white); }
+    .cursor-ring.hover { width: 56px; height: 56px; opacity: 0.6; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: normal;
+    }
+
+    nav::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.9) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.3em;
+      color: var(--text-white);
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-links a {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--text-white); }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 48px 64px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 70% 40%, rgba(200,169,110,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(200,169,110,0.03) 0%, transparent 50%),
+        var(--black);
+    }
+
+    /* Placeholder visual grid for hero - will be replaced with actual imagery */
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      opacity: 0.18;
+    }
+
+    .hero-visual-block {
+      background: var(--mid);
+    }
+
+    .hero-visual-block:nth-child(1) { background: #1a1a1a; grid-column: 1; grid-row: 1 / 3; }
+    .hero-visual-block:nth-child(2) { background: #161616; }
+    .hero-visual-block:nth-child(3) { background: #121212; }
+    .hero-visual-block:nth-child(4) { background: #181818; grid-column: 3; grid-row: 1 / 3; }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(8,8,8,1) 0%,
+        rgba(8,8,8,0.6) 40%,
+        rgba(8,8,8,0.1) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 10vw, 140px);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      line-height: 2;
+      max-width: 420px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 64px;
+      right: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--accent-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 120px 48px;
+    }
+
+    .section-label {
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--accent-dim);
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .about-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text-white);
+      margin-bottom: 40px;
+    }
+
+    .about-left h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .about-right {
+      padding-top: 20px;
+    }
+
+    .about-right p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 48px;
+    }
+
+    .tag {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border: 1px solid var(--warm-grey);
+      padding: 8px 16px;
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    /* WORK GRID */
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .work-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--text-white);
+    }
+
+    .work-filter {
+      display: flex;
+      gap: 4px;
+    }
+
+    .filter-btn {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: none;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      cursor: none;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--text-white);
+      border-color: var(--warm-grey);
+    }
+
+    .filter-btn.active {
+      border-color: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 3px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+      cursor: none;
+    }
+
+    .work-item:nth-child(1) { grid-column: 1 / 8; grid-row: 1; aspect-ratio: 16/10; }
+    .work-item:nth-child(2) { grid-column: 8 / 13; grid-row: 1; aspect-ratio: auto; }
+    .work-item:nth-child(3) { grid-column: 1 / 5; grid-row: 2; aspect-ratio: 4/5; }
+    .work-item:nth-child(4) { grid-column: 5 / 9; grid-row: 2; aspect-ratio: 4/5; }
+    .work-item:nth-child(5) { grid-column: 9 / 13; grid-row: 2; aspect-ratio: 4/5; }
+    .work-item:nth-child(6) { grid-column: 1 / 6; grid-row: 3; aspect-ratio: 16/9; }
+    .work-item:nth-child(7) { grid-column: 6 / 13; grid-row: 3; aspect-ratio: auto; }
+
+    .work-item-inner {
+      position: absolute;
+      inset: 0;
+      background: var(--mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .work-item:hover .work-item-inner { transform: scale(1.04); }
+
+    /* Placeholder image backgrounds */
+    .work-item:nth-child(1) .work-item-inner { background: linear-gradient(135deg, #1a1512 0%, #2a1e10 100%); }
+    .work-item:nth-child(2) .work-item-inner { background: linear-gradient(135deg, #111318 0%, #1a1d24 100%); }
+    .work-item:nth-child(3) .work-item-inner { background: linear-gradient(135deg, #141214 0%, #1e161e 100%); }
+    .work-item:nth-child(4) .work-item-inner { background: linear-gradient(135deg, #121414 0%, #161e1e 100%); }
+    .work-item:nth-child(5) .work-item-inner { background: linear-gradient(135deg, #181412 0%, #24180e 100%); }
+    .work-item:nth-child(6) .work-item-inner { background: linear-gradient(135deg, #141414 0%, #1e1e20 100%); }
+    .work-item:nth-child(7) .work-item-inner { background: linear-gradient(135deg, #121216 0%, #1a1a22 100%); }
+
+    .work-placeholder-icon {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      opacity: 0.5;
+    }
+
+    .work-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      z-index: 2;
+    }
+
+    .work-item:hover .work-item-overlay { opacity: 1; }
+
+    .work-item-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .work-item-meta {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* VIDEO SECTION */
+    .video-section {
+      background: var(--off-black);
+      padding: 120px 48px;
+    }
+
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .video-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--text-white);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .video-main {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .video-side {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .video-thumb {
+      position: relative;
+      flex: 1;
+      background: var(--dark);
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .video-embed-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #141414, #1e1e1e);
+    }
+
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(200,169,110,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .video-main:hover .play-btn, .video-thumb:hover .play-btn {
+      border-color: var(--accent);
+      background: rgba(200,169,110,0.1);
+    }
+
+    .play-btn::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent var(--accent);
+      margin-left: 3px;
+    }
+
+    .video-label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* SERVICES */
+    .services {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--warm-grey);
+      margin-top: 60px;
+    }
+
+    .service-item {
+      background: var(--black);
+      padding: 48px 40px;
+      transition: background 0.3s ease;
+    }
+
+    .service-item:hover { background: var(--off-black); }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--warm-grey);
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+
+    .service-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin-bottom: 16px;
+    }
+
+    .service-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: var(--off-black);
+      padding: 160px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: 'SECH';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(120px, 20vw, 280px);
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(200,169,110,0.04);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: 0.1em;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-label {
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text-white);
+      margin-bottom: 48px;
+    }
+
+    .contact-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-dim);
+      padding-bottom: 4px;
+      transition: all 0.3s ease;
+      margin-bottom: 64px;
+    }
+
+    .contact-email:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .contact-socials {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .contact-socials a {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-socials a:hover { color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--warm-grey);
+    }
+
+    footer span {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.7); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 24px; }
+      .nav-links { gap: 20px; }
+      .nav-links li:not(:last-child) { display: none; }
+
+      .hero { padding: 0 24px 48px; }
+      section { padding: 80px 24px; }
+
+      .about { grid-template-columns: 1fr; gap: 40px; }
+
+      .work-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .work-item:nth-child(1) { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 16/9; }
+      .work-item:nth-child(2) { grid-column: 1 / 2; grid-row: auto; aspect-ratio: 4/5; }
+      .work-item:nth-child(3) { grid-column: 2 / 3; grid-row: auto; aspect-ratio: 4/5; }
+      .work-item:nth-child(4) { grid-column: 1 / 2; grid-row: auto; aspect-ratio: 4/5; }
+      .work-item:nth-child(5) { grid-column: 2 / 3; grid-row: auto; aspect-ratio: 4/5; }
+      .work-item:nth-child(6) { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 16/9; }
+      .work-item:nth-child(7) { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 16/9; }
+
+      .video-grid { grid-template-columns: 1fr; }
+      .video-side { flex-direction: row; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .contact-section { padding: 100px 24px; }
+      footer { padding: 24px; flex-direction: column; gap: 12px; }
+
+      .work-header { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 40px; }
+      .work-filter { flex-wrap: wrap; }
+
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">SECH</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#film">Film</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-visual">
+      <div class="hero-visual-block"></div>
+      <div class="hero-visual-block"></div>
+      <div class="hero-visual-block"></div>
+      <div class="hero-visual-block"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Creative Director &nbsp;·&nbsp; Visual Artist</p>
+      <h1 class="hero-title">The Vision<br /><em>Behind</em><br />the Image</h1>
+      <p class="hero-desc">
+        Fashion &amp; commercial photography<br />
+        Videography &nbsp;·&nbsp; AI-generated visuals<br />
+        London
+      </p>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about reveal">
+      <div class="about-left">
+        <div class="section-label">About</div>
+        <h2>Craft.<br /><em>Concept.</em><br />Execution.</h2>
+      </div>
+      <div class="about-right">
+        <p>Sech is a London-based creative director and visual artist working at the intersection of fashion, commercial, and emerging technology.</p>
+        <p>With a practice spanning stills, motion, and AI-generated imagery, Sech constructs complete visual worlds — from initial concept to final frame — for brands and collaborators who demand more than images.</p>
+        <p>Every project begins with a question: what should this feel like?</p>
+        <div class="about-tags">
+          <span class="tag">Photography</span>
+          <span class="tag">Videography</span>
+          <span class="tag">AI Visuals</span>
+          <span class="tag">Creative Direction</span>
+          <span class="tag">Fashion</span>
+          <span class="tag">Commercial</span>
+          <span class="tag">Art Direction</span>
+          <span class="tag">Post Production</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" style="padding-top: 0;">
+    <div class="work-header reveal">
+      <div>
+        <div class="section-label">Selected Work</div>
+        <h2>Portfolio</h2>
+      </div>
+      <div class="work-filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="fashion">Fashion</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="ai">AI Visuals</button>
+      </div>
+    </div>
+    <div class="work-grid reveal">
+      <div class="work-item" data-category="fashion">
+        <div class="work-item-inner">
+          <!-- Replace with: <img src="images/your-image.jpg" alt="Project Title" style="width:100%;height:100%;object-fit:cover;" /> -->
+          <span class="work-placeholder-icon">Image</span>
+        </div>
+        <div class="work-item-overlay">
+          <h3 class="work-item-title">Project Title</h3>
+          <p class="work-item-meta">Fashion &nbsp;·&nbsp; Photography</p>
+        </div>
+      </div>
+      <div class="work-item" data-category="commercial">
+        <div class="work-item-inner">
+          <span class="work-placeholder-icon">Image</span>
+        </div>
+        <div class="work-item-overlay">
+          <h3 class="work-item-title">Project Title</h3>
+          <p class="work-item-meta">Commercial &nbsp;·&nbsp; Photography</p>
+        </div>
+      </div>
+      <div class="work-item" data-category="ai">
+        <div class="work-item-inner">
+          <span class="work-placeholder-icon">Image</span>
+        </div>
+        <div class="work-item-overlay">
+          <h3 class="work-item-title">Project Title</h3>
+          <p class="work-item-meta">AI Visuals</p>
+        </div>
+      </div>
+      <div class="work-item" data-category="fashion">
+        <div class="work-item-inner">
+          <span class="work-placeholder-icon">Image</span>
+        </div>
+        <div class="work-item-overlay">
+          <h3 class="work-item-title">Project Title</h3>
+          <p class="work-item-meta">Fashion &nbsp;·&nbsp; Editorial</p>
+        </div>
+      </div>
+      <div class="work-item" data-category="commercial">
+        <div class="work-item-inner">
+          <span class="work-placeholder-icon">Image</span>
+        </div>
+        <div class="work-item-overlay">
+          <h3 class="work-item-title">Project Title</h3>
+          <p class="work-item-meta">Commercial &nbsp;·&nbsp; Campaign</p>
+        </div>
+      </div>
+      <div class="work-item" data-category="fashion">
+        <div class="work-item-inner">
+          <span class="work-placeholder-icon">Image</span>
+        </div>
+        <div class="work-item-overlay">
+          <h3 class="work-item-title">Project Title</h3>
+          <p class="work-item-meta">Fashion &nbsp;·&nbsp; Photography</p>
+        </div>
+      </div>
+      <div class="work-item" data-category="ai">
+        <div class="work-item-inner">
+          <span class="work-placeholder-icon">Image</span>
+        </div>
+        <div class="work-item-overlay">
+          <h3 class="work-item-title">Project Title</h3>
+          <p class="work-item-meta">AI Visuals &nbsp;·&nbsp; Direction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO / FILM -->
+  <section class="video-section" id="film">
+    <div class="video-header reveal">
+      <div>
+        <div class="section-label">Motion</div>
+        <h2>Film &amp; Video</h2>
+      </div>
+    </div>
+    <div class="video-grid reveal">
+      <div class="video-main">
+        <div class="video-embed-placeholder">
+          <!-- Replace with Vimeo embed:
+          <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID?background=0&autopause=0&color=c8a96e&title=0&byline=0&portrait=0"
+            style="position:absolute;inset:0;width:100%;height:100%;" frameborder="0" allowfullscreen></iframe>
+          -->
+          <div class="play-btn"></div>
+          <span class="video-label">Showreel 2024</span>
+        </div>
+      </div>
+      <div class="video-side">
+        <div class="video-thumb">
+          <div class="video-embed-placeholder" style="background: linear-gradient(135deg, #161618, #1e1e22);">
+            <div class="play-btn"></div>
+            <span class="video-label">Campaign Film</span>
+          </div>
+        </div>
+        <div class="video-thumb">
+          <div class="video-embed-placeholder" style="background: linear-gradient(135deg, #141618, #1a1e20);">
+            <div class="play-btn"></div>
+            <span class="video-label">Fashion Film</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services reveal">
+      <div class="section-label">What I Do</div>
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="service-number">01</div>
+          <h3 class="service-title">Creative Direction</h3>
+          <p class="service-desc">Concept development, mood board creation, and the overarching visual strategy that defines a campaign from brief to delivery.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-number">02</div>
+          <h3 class="service-title">Photography</h3>
+          <p class="service-desc">Fashion editorials, commercial campaigns, and product work. Studio and location. Beauty, portrait, and lifestyle.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-number">03</div>
+          <h3 class="service-title">Videography</h3>
+          <p class="service-desc">Campaign films, fashion films, and branded content. Shot with intention and edited with the same precision as the photography.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-number">04</div>
+          <h3 class="service-title">AI Visuals</h3>
+          <p class="service-desc">AI-generated imagery integrated with real creative direction. Not a shortcut — a medium. Used to explore aesthetics impossible to capture otherwise.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-number">05</div>
+          <h3 class="service-title">Art Direction</h3>
+          <p class="service-desc">Set design, styling direction, talent briefing, and location scouting. Every element of the frame considered and controlled.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-number">06</div>
+          <h3 class="service-title">Post Production</h3>
+          <p class="service-desc">Retouching, colour grading, and compositing. Finished images that need no apology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner reveal">
+      <p class="contact-label">Let's Work Together</p>
+      <h2 class="contact-title">Start a<br /><em>Conversation</em></h2>
+      <br /><br />
+      <a href="mailto:hello@sech.fyi" class="contact-email">hello@sech.fyi</a>
+      <div class="contact-socials">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Vimeo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Sech. All rights reserved.</span>
+    <span>sech.fyi</span>
+  </footer>
+
+  <script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button, .work-item, .video-main, .video-thumb').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+      el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+    });
+
+    // SCROLL REVEAL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // WORK FILTER
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workItems = document.querySelectorAll('.work-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        workItems.forEach(item => {
+          const show = filter === 'all' || item.dataset.category === filter;
+          item.style.opacity = show ? '1' : '0.15';
+          item.style.transition = 'opacity 0.4s ease';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
